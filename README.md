@@ -31,6 +31,15 @@ Each image is tagged with the release version, OpenShift version, and build time
 v1.0.0-ocp-4.19.15-202407221430
 ```
 
+Each tag is a multi-architecture image supporting both AMD64 and ARM64 EE hosts. By default, the unsuffixed tag contains an AMD64 installer. To select the installer payload independently, append -amd64, -arm64, or -multi to the timestamp tag. For example, the following tags select different installer payloads for the same image build:
+
+```txt
+v1.0.0-ocp-4.19.15-202407221430         # AMD64 installer (default)
+v1.0.0-ocp-4.19.15-202407221430-amd64   # AMD64 installer
+v1.0.0-ocp-4.19.15-202407221430-arm64   # ARM64 installer
+v1.0.0-ocp-4.19.15-202407221430-multi   # Multi-architecture installer
+```
+
 Right now, we build images for the last five minor OpenShift versions (e.g., `4.19`, `4.20`, `4.21`, `4.22`, and `5.0`), each with the last five patch versions (e.g., `4.22.20`, `4.22.21`, `4.22.22`, `4.22.23`, and `4.22.24`). For example, if the latest patch version for the `4.22` minor version is `4.22.24`, the following image tags would be created:
 
 ```txt
