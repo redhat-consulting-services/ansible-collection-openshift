@@ -115,10 +115,10 @@ make build-execution-environment
 
 The execution environment is built using Podman and may not be compatible with all systems. `EE_VERSION` is referenced as part of the build process in the `Makefile`. You can adjust the version locally by exporting the variable `EE_VERSION` before running the build command. Keep in mind, that the collection has to be built first, as the execution environment build process depends on the collection artifact.
 
-By default, unless changed, the execution environment build will use OpenShift version `5.0.3` as the referenced OpenShift version. You can adjust the OpenShift version by exporting the variable `OPENSHIFT_VERSION` before running the build command. For example, to build an execution environment with OpenShift version `4.22.24`, you can run:
+By default, unless changed, the execution environment build uses OpenShift version `5.0.3` as the referenced OpenShift version and `amd64` as the target installer architecture. You can adjust the OpenShift version and/or target installer architecture by exporting the variables `OPENSHIFT_VERSION` and `OPENSHIFT_PAYLOAD_ARCH` before running the build command. For example, to build an execution environment with OpenShift version `4.22.24` and an `arm64` installer, run:
 
 ```bash
-export OPENSHIFT_VERSION=4.22.24
+export OPENSHIFT_VERSION=4.22.24 OPENSHIFT_PAYLOAD_ARCH=arm64
 make build-execution-environment
 ```
 
