@@ -31,6 +31,15 @@ Each image is tagged with the release version, OpenShift version, and build time
 v1.0.0-ocp-4.19.15-202407221430
 ```
 
+Each tag is a multi-architecture image supporting both AMD64 and ARM64 EE hosts. By default, the unsuffixed tag contains an AMD64 installer. To select the installer payload independently, append -amd64, -arm64, or -multi to the timestamp tag. For example, the following tags select different installer payloads for the same image build:
+
+```txt
+v1.0.0-ocp-4.19.15-202407221430         # AMD64 installer (default)
+v1.0.0-ocp-4.19.15-202407221430-amd64   # AMD64 installer
+v1.0.0-ocp-4.19.15-202407221430-arm64   # ARM64 installer
+v1.0.0-ocp-4.19.15-202407221430-multi   # Multi-architecture installer
+```
+
 Right now, we build images for the last five minor OpenShift versions (e.g., `4.19`, `4.20`, `4.21`, `4.22`, and `5.0`), each with the last five patch versions (e.g., `4.22.20`, `4.22.21`, `4.22.22`, `4.22.23`, and `4.22.24`). For example, if the latest patch version for the `4.22` minor version is `4.22.24`, the following image tags would be created:
 
 ```txt
@@ -106,10 +115,10 @@ make build-execution-environment
 
 The execution environment is built using Podman and may not be compatible with all systems. `EE_VERSION` is referenced as part of the build process in the `Makefile`. You can adjust the version locally by exporting the variable `EE_VERSION` before running the build command. Keep in mind, that the collection has to be built first, as the execution environment build process depends on the collection artifact.
 
-By default, unless changed, the execution environment build will use OpenShift version `5.0.3` as the referenced OpenShift version. You can adjust the OpenShift version by exporting the variable `OPENSHIFT_VERSION` before running the build command. For example, to build an execution environment with OpenShift version `4.22.24`, you can run:
+By default, unless changed, the execution environment build uses OpenShift version `5.0.3` as the referenced OpenShift version and `amd64` as the target installer architecture. You can adjust the OpenShift version and/or target installer architecture by exporting the variables `OPENSHIFT_VERSION` and `OPENSHIFT_PAYLOAD_ARCH` before running the build command. For example, to build an execution environment with OpenShift version `4.22.24` and an `arm64` installer, run:
 
 ```bash
-export OPENSHIFT_VERSION=4.22.24
+export OPENSHIFT_VERSION=4.22.24 OPENSHIFT_PAYLOAD_ARCH=arm64
 make build-execution-environment
 ```
 
