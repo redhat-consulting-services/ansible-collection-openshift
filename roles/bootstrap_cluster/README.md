@@ -143,6 +143,11 @@ iso_type: "iso"
 # It is required to be set.
 iso_output_dir: "/opt/openshift/iso"
 
+# extra_manifests_dir is an optional directory on the Ansible control node.
+# All .yaml files directly in this directory are copied to the generated `openshift`
+# directory and are applied when the cluster is bootstrapped.
+extra_manifests_dir: "/path/to/extra-manifests"
+
 # proxy allows to configure the http, https and no_proxy settings for the OpenShift cluster.
 proxy:
   # http is the HTTP proxy URL to be used by the OpenShift cluster.
@@ -312,6 +317,7 @@ When this role is executed, it will set the following facts automatically:
 | cluster_domain          | The full domain of the OpenShift cluster.        |
 | base_dir                | The generated base directory in which the ISO and installation configs are stored. |
 | manifest_folder         | The generated directory where the agent-config.yaml and install-config.yaml files are backed up. |
+| extra_manifests_dir     | The source directory for custom `.yaml` manifests. |
 | kubeconfig_path         | The generated path to the kubeconfig file. |
 | kubeadmin_password_path | The generated path to the kubeadmin password file. |
 | bootfile_path           | The generated path to the bootable ISO file or PXE artifacts. |

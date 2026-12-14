@@ -8,6 +8,7 @@ ingress_vip: 10.10.10.5
 generate_iso: true
 iso_type: "iso"
 iso_output_dir: ./iso
+# extra_manifests_dir: ./extra-manifests
 
 pull_secret: |
    {"auths":{"cloud.openshift.com":{"auth":"...

@@ -7,6 +7,7 @@
     cluster_domain: "{{ cluster_name }}.{{ base_domain }}"
     base_dir: "{{ iso_output_dir }}/{{ cluster_name }}"
     manifest_folder: "{{ iso_output_dir }}/{{ cluster_name }}/manifests"
+    extra_manifests_dir: "{{ extra_manifests_dir | default('') }}"
     kubeconfig_path: "{{ iso_output_dir }}/{{ cluster_name }}/auth/kubeconfig"
     kubeadmin_password_path: "{{ iso_output_dir }}/{{ cluster_name }}/auth/kubeadmin-password"
     bootfile_path: >-
@@ -59,6 +60,28 @@
     src: "{{ base_dir }}/install-config.yaml"
     dest: "{{ manifest_folder }}/install-config.yaml"
     mode: '0660'
+
+- name: User-provided extra manifests
+  block:
+    - name: Create extra manifests directory
+      ansible.builtin.file:
+        path: "{{ base_dir }}/openshift"
+        state: directory
+        mode: '2770'
+
+    - name: Copy user-provided extra manifests
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ base_dir }}/openshift/"
+        mode: '0660'
+      loop: "{{ query('ansible.builtin.fileglob', extra_manifests_dir ~ '/*.yaml') }}"
+
+    - name: Backup user-provided extra manifests
+      ansible.builtin.copy:
+        src: "{{ base_dir }}/openshift"
+        dest: "{{ manifest_folder }}/"
+        mode: '0660'
+  when: extra_manifests_dir is defined and extra_manifests_dir | length > 0
 
 #### TODO: remove workaround for https://redhat.atlassian.net/browse/AGENT-626?focusedCommentId=16999187
 #### Issue: https://github.com/redhat-consulting-services/ansible-collection-openshift/issues/99
