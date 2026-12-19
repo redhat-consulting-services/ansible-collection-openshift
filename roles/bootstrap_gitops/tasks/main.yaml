@@ -61,7 +61,7 @@
 - name: Wait for ArgoCD instance to be ready
   kubernetes.core.k8s_info:
     kubeconfig: "{{ kubeconfig_path }}"
-    api_version: argoproj.io/v1alpha1
+    api_version: argoproj.io/v1beta1
     kind: ArgoCD
     name: "{{ argocd.instance.name }}"
     namespace: "{{ argocd.instance.namespace }}"
