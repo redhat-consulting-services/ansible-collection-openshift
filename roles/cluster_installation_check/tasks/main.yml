@@ -4,14 +4,14 @@
   environment:
     KUBECONFIG: "{{ kubeconfig_path }}"
   ansible.builtin.command: >
-    openshift-install wait-for bootstrap-complete --dir {{ base_dir }} --log-level={{ bootstrap_log_level }}
+    openshift-install agent wait-for bootstrap-complete --dir {{ base_dir }} --log-level={{ bootstrap_log_level }}
   changed_when: false
 
 - name: Wait for cluster installation to complete
   environment:
     KUBECONFIG: "{{ kubeconfig_path }}"
   ansible.builtin.command: >
-    openshift-install wait-for install-complete --dir {{ base_dir }} --log-level={{ installation_log_level }}
+    openshift-install agent wait-for install-complete --dir {{ base_dir }} --log-level={{ installation_log_level }}
   changed_when: false
 
 - name: Get all nodes
