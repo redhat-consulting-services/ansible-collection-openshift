@@ -23,6 +23,7 @@
           - "cluster_domain: {{ cluster_domain }}"
           - "base_dir: {{ base_dir }}"
           - "manifest_folder: {{ manifest_folder }}"
+          - "extra_manifests_dir: {{ extra_manifests_dir }}"
           - "kubeconfig_path: {{ kubeconfig_path }}"
           - "kubeadmin_password_path: {{ kubeadmin_password_path }}"
           - "bootfile_path: {{ bootfile_path }}"

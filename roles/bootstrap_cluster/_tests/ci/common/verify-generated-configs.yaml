@@ -50,6 +50,7 @@
       - cluster_domain == test_expectations.facts.cluster_domain
       - base_dir == test_expectations.facts.base_dir
       - manifest_folder == test_expectations.facts.manifest_folder
+      - extra_manifests_dir == (test_expectations.facts.extra_manifests_dir | default(''))
       - kubeconfig_path == test_expectations.facts.kubeconfig_path
       - kubeadmin_password_path == test_expectations.facts.kubeadmin_password_path
     fail_msg: Role facts do not match expectations for scenario {{ scenario_name | default('unknown') }}.

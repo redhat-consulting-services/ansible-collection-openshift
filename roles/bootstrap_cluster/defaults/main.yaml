@@ -58,6 +58,9 @@ image_digest_sources: []
 
 iso_output_dir: "/opt/openshift/iso"
 
+# Directory containing custom YAML manifests to apply during cluster bootstrap.
+extra_manifests_dir: ""
+
 proxy:
   http: null
   https: null
